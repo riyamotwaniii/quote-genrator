@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Motivational Quote Generator</title>
+
+<style>
+body{
+font-family: Arial;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+transition:0.5s;
+background:#222;
+color:white;
+}
+
+.container{
+text-align:center;
+background:rgba(0,0,0,0.4);
+padding:40px;
+border-radius:15px;
+width:420px;
+}
+
+select, button{
+padding:10px;
+margin:10px;
+border:none;
+border-radius:8px;
+font-size:14px;
+}
+
+button{
+cursor:pointer;
+}
+
+#quote{
+font-size:20px;
+margin-top:20px;
+}
+
+#author{
+margin-top:10px;
+font-style:italic;
+color:#ddd;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Motivational Quotes</h1>
+
+<select id="category">
+<option value="all">All</option>
+<option value="success">Success</option>
+<option value="discipline">Discipline</option>
+<option value="happiness">Happiness</option>
+</select>
+
+<p id="quote">Click generate to see a quote</p>
+<p id="author"></p>
+
+<button onclick="generateQuote()">Generate Quote</button>
+<button onclick="copyQuote()">Copy Quote</button>
+
+</div>
+
+<script>
+
+const quotes = [
+
+{quote:"Success usually comes to those who are too busy to be looking for it.", author:"Henry David Thoreau", category:"success"},
+{quote:"Opportunities don't happen, you create them.", author:"Chris Grosser", category:"success"},
+
+{quote:"Discipline is choosing between what you want now and what you want most.", author:"Abraham Lincoln", category:"discipline"},
+{quote:"We must all suffer one of two things: discipline or regret.", author:"Jim Rohn", category:"discipline"},
+
+{quote:"Happiness depends upon ourselves.", author:"Aristotle", category:"happiness"},
+{quote:"For every minute you are angry you lose sixty seconds of happiness.", author:"Ralph Waldo Emerson", category:"happiness"}
+
+];
+
+function generateQuote(){
+
+let category=document.getElementById("category").value;
+
+let filtered = category==="all"
+? quotes
+: quotes.filter(q=>q.category===category);
+
+let random=Math.floor(Math.random()*filtered.length);
+
+document.getElementById("quote").innerText=filtered[random].quote;
+document.getElementById("author").innerText="- "+filtered[random].author;
+
+changeBackground();
+}
+
+function copyQuote(){
+
+let text=document.getElementById("quote").innerText;
+
+navigator.clipboard.writeText(text);
+
+alert("Quote copied!");
+}
+
+function changeBackground(){
+
+const colors=["#ff6b6b","#6c5ce7","#00b894","#fdcb6e","#0984e3"];
+
+let randomColor=colors[Math.floor(Math.random()*colors.length)];
+
+document.body.style.background=randomColor;
+
+}
+
+</script>
+
+</body>
+
+</html>
